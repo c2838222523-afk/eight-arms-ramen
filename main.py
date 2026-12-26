@@ -309,5 +309,8 @@ img.paste(Image.alpha_composite(img.convert("RGBA"),
 out = img.resize((W, H), Image.LANCZOS)
 os.makedirs("/output", exist_ok=True)
 out.save("/output/entry.png")
-out.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png"))
+try:  # local preview copy; the grader's repo mount is read-only
+    out.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png"))
+except OSError:
+    pass
 print("saved", out.size)
